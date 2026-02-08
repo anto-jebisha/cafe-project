@@ -1,0 +1,145 @@
+/* Global Styles */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #fff8f0;
+  color: #4B3621;
+  line-height: 1.6;
+}
+
+a {
+  text-decoration: none;
+  color: #8B4513;
+  transition: 0.3s;
+}
+
+a:hover {
+  color: #d2691e;
+}
+
+nav {
+  background-color: #8B4513;
+  padding: 15px 30px;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+nav ul li {
+  margin: 0 20px;
+}
+
+nav ul li a {
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+nav ul li a.active, nav ul li a:hover {
+  background-color: #d2691e;
+  color: #fff;
+}
+
+/* Main Content */
+main {
+  padding-bottom: 50px;
+}
+
+/* Sections */
+section h1, section h2 {
+  font-family: 'Georgia', serif;
+}
+
+/* Buttons */
+button, a.button {
+  background-color: #8B4513;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover, a.button:hover {
+  background-color: #d2691e;
+}
+
+/* Forms */
+form {
+  background-color: #fff8f0;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 20px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #8B4513;
+}
+
+/* Cards */
+.card {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  width: 250px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  text-align: center;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* Footers */
+footer {
+  text-align: center;
+  background-color: #8B4513;
+  color: #fff;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+
+footer a {
+  color: #fff;
+  margin: 0 5px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+  }
+  nav ul li {
+    margin: 10px 0;
+  }
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}

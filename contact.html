@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Café Show - Contact</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section style="text-align: center; padding: 60px 20px; background-color: #fff0e1; border-radius: 12px; margin: 20px;">
+      <h1 style="font-size: 3rem; color: #8B4513;">Get in Touch with Us</h1>
+      <p style="font-size: 1.2rem; max-width: 600px; margin: 20px auto;">
+        We'd love to hear from you! Send us your feedback, questions, or just say hello — our café doors are always open.
+      </p>
+    </section>
+
+    <!-- Contact Form -->
+    <section style="padding: 40px 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 50px;">
+      <form id="contactForm" action="/contact" method="POST">
+        <label for="name">Your Name</label>
+        <input type="text" id="name" name="name" required />
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" required />
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Café Show. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Alert on form submit
+    const form = document.getElementById("contactForm");
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const formData = {
+        name: form.name.value,
+        email: form.email.value,
+        message: form.message.value,
+      };
+      try {
+        const res = await fetch("/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        });
+        if (res.ok) {
+          alert("Your form has been submitted!");
+          form.reset();
+        } else {
+          alert("Error sending message.");
+        }
+      } catch (err) {
+        alert("Server error. Please try again later.");
+      }
+    });
+  </script>
+</body>
+</html>
