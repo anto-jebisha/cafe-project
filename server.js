@@ -6,26 +6,20 @@ const path = require("path");
 const app = express();
 const PORT = 5000;
 
-// Connect to MongoDB
-mongoose.connect("mongodb://127.0.0.1:27017/cafe-show", {
-  useNewUrlParser: true,
-  useUnifiedTopology: true,
-})
-.then(() => console.log("MongoDB connected"))
-.catch(err => console.error(err));
-
 // Middleware
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(express.static(path.join(__dirname))); // Serve HTML/CSS/JS
+app.use(express.static(path.join(__dirname)));
+
+// MongoDB connection
+mongoose.connect("mongodb://127.0.0.1:27017/cafe-show")
+  .then(() => console.log("MongoDB connected"))
+  .catch(err => console.error(err));
 
 // Routes
 app.post("/contact", async (req, res) => {
   try {
     const { name, email, message } = req.body;
-    if (!name || !email || !message) {
-      return res.status(400).json({ message: "All fields are required." });
-    }
 
     const newContact = new Contact({ name, email, message });
     await newContact.save();
@@ -38,4 +32,6 @@ app.post("/contact", async (req, res) => {
 });
 
 // Start server
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`));
+app.listen(PORT, () =>
+  console.log(`Server running on http://localhost:${PORT}`)
+);
